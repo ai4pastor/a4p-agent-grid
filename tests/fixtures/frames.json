@@ -93,7 +93,7 @@
       },
       {
         "style": "muted",
-        "text": "  1~5 탭   …",
+        "text": "  1~6 탭   …",
         "x": 0,
         "y": 7
       }
@@ -196,7 +196,7 @@
       },
       {
         "style": "muted",
-        "text": "  1~5 탭   …",
+        "text": "  1~6 탭   …",
         "x": 0,
         "y": 7
       }
@@ -239,50 +239,62 @@
       },
       {
         "style": "att:red",
-        "text": " 2 █ 입력 필요",
+        "text": " 2 █ 입력",
         "x": 13,
         "y": 1
       },
       {
         "style": "att:red:bar",
         "text": " 1 ",
-        "x": 27,
+        "x": 22,
         "y": 1
       },
       {
         "style": "att:yellow",
-        "text": " 3 █ 확인 안 함",
-        "x": 31,
+        "text": " 3 █ 안봄",
+        "x": 26,
         "y": 1
       },
       {
         "style": "att:yellow",
         "text": " 1 ",
-        "x": 46,
+        "x": 35,
         "y": 1
       },
       {
-        "style": "att:green",
-        "text": " 4 ✓ 확인함",
-        "x": 50,
+        "style": "att:wait",
+        "text": " 4 ⏸ 대기",
+        "x": 39,
         "y": 1
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": " 1 ",
-        "x": 61,
+        "x": 48,
         "y": 1
       },
       {
         "style": "att:blue",
-        "text": " 5 ◐ 작업 중",
-        "x": 65,
+        "text": " 5 ◐ 작업",
+        "x": 52,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 3 ",
-        "x": 77,
+        "x": 61,
+        "y": 1
+      },
+      {
+        "style": "att:green",
+        "text": " 6 ✓ 끝냄",
+        "x": 65,
+        "y": 1
+      },
+      {
+        "style": "att:green",
+        "text": " 0 ",
+        "x": 74,
         "y": 1
       },
       {
@@ -869,7 +881,7 @@
       },
       {
         "style": "muted",
-        "text": "  1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   PgUp/PgDn 쪽 넘기기   z 자세히   / …",
+        "text": "  1~6 탭   ↑↓←→ 고르기   Enter 그 칸으로   PgUp/PgDn 쪽 넘기기   z 자세히   / …",
         "x": 0,
         "y": 23
       }
@@ -912,50 +924,62 @@
       },
       {
         "style": "att:red",
-        "text": " 2 █ 입력 필요",
+        "text": " 2 █ 입력",
         "x": 13,
         "y": 1
       },
       {
         "style": "att:red:bar",
         "text": " 1 ",
-        "x": 27,
+        "x": 22,
         "y": 1
       },
       {
         "style": "att:yellow",
-        "text": " 3 █ 확인 안 함",
-        "x": 31,
+        "text": " 3 █ 안봄",
+        "x": 26,
         "y": 1
       },
       {
         "style": "att:yellow",
         "text": " 1 ",
-        "x": 46,
+        "x": 35,
         "y": 1
       },
       {
-        "style": "att:green",
-        "text": " 4 ✓ 확인함",
-        "x": 50,
+        "style": "att:wait",
+        "text": " 4 ⏸ 대기",
+        "x": 39,
         "y": 1
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": " 1 ",
-        "x": 61,
+        "x": 48,
         "y": 1
       },
       {
         "style": "att:blue",
-        "text": " 5 ◐ 작업 중",
-        "x": 65,
+        "text": " 5 ◐ 작업",
+        "x": 52,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 3 ",
-        "x": 77,
+        "x": 61,
+        "y": 1
+      },
+      {
+        "style": "att:green",
+        "text": " 6 ✓ 끝냄",
+        "x": 65,
+        "y": 1
+      },
+      {
+        "style": "att:green",
+        "text": " 0 ",
+        "x": 74,
         "y": 1
       },
       {
@@ -1326,7 +1350,7 @@
       },
       {
         "style": "muted",
-        "text": "  1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   z 자세히   s 서브에이전트   / 찾기  …",
+        "text": "  1~6 탭   ↑↓←→ 고르기   Enter 그 칸으로   z 자세히   s 서브에이전트   / 찾기  …",
         "x": 0,
         "y": 23
       }
@@ -1392,27 +1416,39 @@
         "y": 1
       },
       {
-        "style": "att:green",
-        "text": " 4 ✓ 확인함",
+        "style": "att:wait",
+        "text": " 4 ⏸ 입력 대기",
         "x": 50,
         "y": 1
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": " 1 ",
-        "x": 61,
+        "x": 64,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 5 ◐ 작업 중",
-        "x": 65,
+        "x": 68,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 3 ",
-        "x": 77,
+        "x": 80,
+        "y": 1
+      },
+      {
+        "style": "att:green",
+        "text": " 6 ✓ 끝냄",
+        "x": 84,
+        "y": 1
+      },
+      {
+        "style": "att:green",
+        "text": " 0 ",
+        "x": 93,
         "y": 1
       },
       {
@@ -2976,175 +3012,175 @@
         "y": 33
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "╭────────────────────────────────────────────╮",
         "x": 94,
         "y": 21
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "╰────────────────────────────────────────────╯",
         "x": 94,
         "y": 35
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 94,
         "y": 22
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 139,
         "y": 22
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 94,
         "y": 23
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 139,
         "y": 23
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 94,
         "y": 24
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 139,
         "y": 24
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 94,
         "y": 25
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 139,
         "y": 25
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 94,
         "y": 26
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 139,
         "y": 26
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 94,
         "y": 27
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 139,
         "y": 27
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 94,
         "y": 28
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 139,
         "y": 28
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 94,
         "y": 29
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 139,
         "y": 29
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 94,
         "y": 30
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 139,
         "y": 30
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 94,
         "y": 31
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 139,
         "y": 31
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 94,
         "y": 32
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 139,
         "y": 32
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 94,
         "y": 33
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 139,
         "y": 33
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 94,
         "y": 34
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 139,
         "y": 34
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "   06  docs ",
         "x": 96,
         "y": 21
@@ -3162,7 +3198,7 @@
         "y": 22
       },
       {
-        "style": "settled",
+        "style": "title",
         "text": "Update API examples",
         "x": 96,
         "y": 23
@@ -3174,31 +3210,31 @@
         "y": 24
       },
       {
-        "style": "att:green",
-        "text": "✓ 확인함",
-        "x": 130,
+        "style": "att:wait",
+        "text": "⏸ 입력 대기",
+        "x": 127,
         "y": 24
       },
       {
         "style": "border",
-        "text": "─────────────",
+        "text": "─────────",
         "x": 96,
         "y": 26
       },
       {
-        "style": "att:green",
-        "text": "✓ 끝남 · 확인함",
-        "x": 109,
+        "style": "att:wait",
+        "text": "⏸ 봤지만 아직 입력 안 함",
+        "x": 105,
         "y": 26
       },
       {
         "style": "border",
-        "text": "──────────────",
-        "x": 124,
+        "text": "─────────",
+        "x": 129,
         "y": 26
       },
       {
-        "style": "settled",
+        "style": "muted",
         "text": "Latest call —",
         "x": 96,
         "y": 27
@@ -3210,7 +3246,7 @@
         "y": 27
       },
       {
-        "style": "settled",
+        "style": "normal",
         "text": "Message unavailable",
         "x": 96,
         "y": 28
@@ -3228,7 +3264,7 @@
         "y": 30
       },
       {
-        "style": "settled",
+        "style": "metric",
         "text": "—",
         "x": 96,
         "y": 31
@@ -3240,7 +3276,7 @@
         "y": 30
       },
       {
-        "style": "settled",
+        "style": "metric",
         "text": "—",
         "x": 110,
         "y": 31
@@ -3252,7 +3288,7 @@
         "y": 30
       },
       {
-        "style": "settled",
+        "style": "metric",
         "text": "Unavailable",
         "x": 124,
         "y": 31
@@ -3277,7 +3313,7 @@
       },
       {
         "style": "muted",
-        "text": "  1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기",
+        "text": "  1~6 탭   ↑↓←→ 고르기   Enter 그 칸으로   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기",
         "x": 0,
         "y": 37
       }
@@ -3349,27 +3385,39 @@
         "y": 1
       },
       {
-        "style": "att:green",
-        "text": " 4 ✓ 확인함",
+        "style": "att:wait",
+        "text": " 4 ⏸ 입력 대기",
         "x": 50,
         "y": 1
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": " 1 ",
-        "x": 61,
+        "x": 64,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 5 ◐ 작업 중",
-        "x": 65,
+        "x": 68,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 3 ",
-        "x": 77,
+        "x": 80,
+        "y": 1
+      },
+      {
+        "style": "att:green",
+        "text": " 6 ✓ 끝냄",
+        "x": 84,
+        "y": 1
+      },
+      {
+        "style": "att:green",
+        "text": " 0 ",
+        "x": 93,
         "y": 1
       },
       {
@@ -3968,7 +4016,7 @@
       },
       {
         "style": "muted",
-        "text": "  1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기",
+        "text": "  1~6 탭   ↑↓←→ 고르기   Enter 그 칸으로   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기",
         "x": 0,
         "y": 37
       }
@@ -4034,27 +4082,39 @@
         "y": 1
       },
       {
-        "style": "att:green",
-        "text": " 4 ✓ 확인함",
+        "style": "att:wait",
+        "text": " 4 ⏸ 입력 대기",
         "x": 50,
         "y": 1
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": " 1 ",
-        "x": 61,
+        "x": 64,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 5 ◐ 작업 중",
-        "x": 65,
+        "x": 68,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 3 ",
-        "x": 77,
+        "x": 80,
+        "y": 1
+      },
+      {
+        "style": "att:green",
+        "text": " 6 ✓ 끝냄",
+        "x": 84,
+        "y": 1
+      },
+      {
+        "style": "att:green",
+        "text": " 0 ",
+        "x": 93,
         "y": 1
       },
       {
@@ -6416,331 +6476,331 @@
         "y": 46
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "╭──────────────────────────────────────────────────────────────────────────────╮",
         "x": 160,
         "y": 34
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "╰──────────────────────────────────────────────────────────────────────────────╯",
         "x": 160,
         "y": 61
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 35
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 35
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 36
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 36
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 37
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 37
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 38
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 38
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 39
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 39
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 40
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 40
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 41
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 41
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 42
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 42
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 43
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 43
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 44
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 44
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 45
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 45
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 46
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 46
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 47
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 47
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 48
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 48
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 49
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 49
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 50
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 50
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 51
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 51
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 52
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 52
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 53
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 53
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 54
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 54
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 55
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 55
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 56
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 56
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 57
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 57
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 58
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 58
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 59
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 59
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 160,
         "y": 60
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "│",
         "x": 239,
         "y": 60
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": "   06  docs ",
         "x": 162,
         "y": 34
@@ -6758,7 +6818,7 @@
         "y": 35
       },
       {
-        "style": "settled",
+        "style": "title",
         "text": "Update API examples",
         "x": 162,
         "y": 36
@@ -6770,31 +6830,31 @@
         "y": 37
       },
       {
-        "style": "att:green",
-        "text": "✓ 확인함",
-        "x": 230,
+        "style": "att:wait",
+        "text": "⏸ 입력 대기",
+        "x": 227,
         "y": 37
       },
       {
         "style": "border",
-        "text": "──────────────────────────────",
+        "text": "──────────────────────────",
         "x": 162,
         "y": 39
       },
       {
-        "style": "att:green",
-        "text": "✓ 끝남 · 확인함",
-        "x": 192,
+        "style": "att:wait",
+        "text": "⏸ 봤지만 아직 입력 안 함",
+        "x": 188,
         "y": 39
       },
       {
         "style": "border",
-        "text": "───────────────────────────────",
-        "x": 207,
+        "text": "──────────────────────────",
+        "x": 212,
         "y": 39
       },
       {
-        "style": "settled",
+        "style": "muted",
         "text": "Latest call —",
         "x": 162,
         "y": 40
@@ -6806,7 +6866,7 @@
         "y": 40
       },
       {
-        "style": "settled",
+        "style": "normal",
         "text": "Message unavailable",
         "x": 162,
         "y": 41
@@ -6824,7 +6884,7 @@
         "y": 43
       },
       {
-        "style": "settled",
+        "style": "metric",
         "text": "—",
         "x": 162,
         "y": 44
@@ -6836,7 +6896,7 @@
         "y": 43
       },
       {
-        "style": "settled",
+        "style": "metric",
         "text": "—",
         "x": 187,
         "y": 44
@@ -6848,7 +6908,7 @@
         "y": 43
       },
       {
-        "style": "settled",
+        "style": "metric",
         "text": "Unavailable",
         "x": 212,
         "y": 44
@@ -6873,7 +6933,7 @@
       },
       {
         "style": "muted",
-        "text": "  1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기",
+        "text": "  1~6 탭   ↑↓←→ 고르기   Enter 그 칸으로   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기",
         "x": 0,
         "y": 63
       }
@@ -6945,27 +7005,39 @@
         "y": 1
       },
       {
-        "style": "att:green",
-        "text": " 4 ✓ 확인함",
+        "style": "att:wait",
+        "text": " 4 ⏸ 입력 대기",
         "x": 50,
         "y": 1
       },
       {
-        "style": "att:green",
+        "style": "att:wait",
         "text": " 1 ",
-        "x": 61,
+        "x": 64,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 5 ◐ 작업 중",
-        "x": 65,
+        "x": 68,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 3 ",
-        "x": 77,
+        "x": 80,
+        "y": 1
+      },
+      {
+        "style": "att:green",
+        "text": " 6 ✓ 끝냄",
+        "x": 84,
+        "y": 1
+      },
+      {
+        "style": "att:green",
+        "text": " 0 ",
+        "x": 93,
         "y": 1
       },
       {
@@ -7876,7 +7948,7 @@
       },
       {
         "style": "muted",
-        "text": "  1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기",
+        "text": "  1~6 탭   ↑↓←→ 고르기   Enter 그 칸으로   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기",
         "x": 0,
         "y": 63
       }

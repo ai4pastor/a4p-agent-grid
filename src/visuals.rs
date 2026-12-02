@@ -30,37 +30,41 @@ pub fn badge(phase: &str) -> &str {
     }
 }
 /// A4P 카드 분류. herdr-attention 플러그인의 att_state를 우선 쓰고, 없으면 herdr 상태로 짐작한다.
-/// red = 입력 필요, yellow = 끝났는데 아직 안 봄, green = 끝나고 봄, blue = 작업 중.
+/// red = 입력 필요, yellow = 끝났는데 아직 안 봄, wait = 봤지만 아직 입력 안 함(입력 대기),
+/// green = 끝냄(직접 표시), blue = 작업 중. (herdr-attention 0.4.0)
 pub fn attention(agent: &crate::model::Agent) -> &'static str {
     match agent.attention.as_str() {
         "red" => "red",
         "yellow" => "yellow",
+        "wait" => "wait",
         "green" => "green",
         "blue" => "blue",
         _ => match agent.status.as_str() {
             "blocked" => "red",
             "working" => "blue",
             "done" => "yellow",
-            "idle" => "green",
+            "idle" => "wait",
             _ => "unknown",
         },
     }
 }
-/// 전체 탭의 카드 순서: 입력 필요 → 작업 중 → 확인 안 함 → 확인함.
+/// 전체 탭의 카드 순서: 입력 필요 → 작업 중 → 확인 안 함 → 입력 대기 → 끝냄.
 pub fn attention_rank(cat: &str) -> u8 {
     match cat {
         "red" => 0,
         "blue" => 1,
         "yellow" => 2,
-        "green" => 3,
-        _ => 4,
+        "wait" => 3,
+        "green" => 4,
+        _ => 5,
     }
 }
 pub fn attention_label(cat: &str) -> &'static str {
     match cat {
         "red" => "█ 입력 필요",
         "yellow" => "█ 확인 안 함",
-        "green" => "✓ 확인함",
+        "wait" => "⏸ 입력 대기",
+        "green" => "✓ 끝냄",
         "blue" => "◐ 작업 중",
         _ => "? 알 수 없음",
     }
@@ -70,7 +74,8 @@ pub fn attention_note(cat: &str) -> &'static str {
     match cat {
         "red" => "! 답을 기다리는 중",
         "yellow" => "✓ 끝남 · 아직 안 봄",
-        "green" => "✓ 끝남 · 확인함",
+        "wait" => "⏸ 봤지만 아직 입력 안 함",
+        "green" => "✓ 끝냄 표시함",
         _ => "? 상태를 알 수 없음",
     }
 }

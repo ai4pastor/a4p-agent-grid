@@ -62,12 +62,13 @@ pub fn styles() -> HashMap<String, Style> {
     for (cat, color, ink) in [
         ("red", 0xff453a, 0xffffff),
         ("yellow", 0xffd60a, 0x1a1600),
+        ("wait", 0xff9f0a, 0x2a1600),
         ("green", 0x30d158, 0x0b2914),
         ("blue", 0x64d2ff, 0x06202e),
         ("unknown", 0x8b93a3, 0x111111),
     ] {
         let text = Style::default().fg(rgb(color));
-        let text = if matches!(cat, "red" | "yellow") {
+        let text = if matches!(cat, "red" | "yellow" | "wait") {
             text.add_modifier(Modifier::BOLD)
         } else {
             text
@@ -170,9 +171,9 @@ pub fn key(view: &mut View, state: &State, event: KeyEvent) -> Action {
         }
         return Action::Continue;
     }
-    // A4P 색 탭: 1 전체 · 2 입력 필요 · 3 확인 안 함 · 4 확인함 · 5 작업 중
+    // A4P 색 탭: 1 전체 · 2 입력 필요 · 3 확인 안 함 · 4 입력 대기 · 5 작업 중 · 6 끝냄
     if !view.subagents
-        && let KeyCode::Char(c @ '1'..='5') = code
+        && let KeyCode::Char(c @ '1'..='6') = code
     {
         view.tab = crate::view::TABS[(c as u8 - b'1') as usize].0;
         return Action::Continue;

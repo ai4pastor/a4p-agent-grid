@@ -47,14 +47,17 @@ fn status(s: &str) -> &str {
         "unknown"
     }
 }
-/// A4P 색 탭 (숫자 1~5): 분류값과 이름
-pub const TABS: [(&str, &str); 5] = [
+/// A4P 색 탭 (숫자 1~6): 분류값과 이름
+pub const TABS: [(&str, &str); 6] = [
     ("all", "전체"),
     ("red", "█ 입력 필요"),
     ("yellow", "█ 확인 안 함"),
-    ("green", "✓ 확인함"),
+    ("wait", "⏸ 입력 대기"),
     ("blue", "◐ 작업 중"),
+    ("green", "✓ 끝냄"),
 ];
+/// 좁은 화면(80칸 등)에서 탭 6개가 한 줄에 다 들어가도록 쓰는 짧은 이름 (TABS와 같은 순서)
+pub const TAB_SHORT: [&str; 6] = ["전체", "█ 입력", "█ 안봄", "⏸ 대기", "◐ 작업", "✓ 끝냄"];
 fn tab_on(tab: &str, cat: &str) -> bool {
     tab == cat || (cat == "all" && tab.is_empty())
 }
@@ -281,7 +284,7 @@ pub struct View {
     pub scope_label: String,
     /// The agent card selected before entering the subagents view.
     pub return_to: String,
-    /// A4P 색 탭: "all"(빈 값도 전체)·"red"·"yellow"·"green"·"blue"
+    /// A4P 색 탭: "all"(빈 값도 전체)·"red"·"yellow"·"wait"·"blue"·"green"
     pub tab: &'static str,
     pub tab_buttons: Vec<(Rect, &'static str)>,
     indices: HashMap<String, usize>,
@@ -694,18 +697,33 @@ impl View {
                 }
             }
         } else {
-            // A4P 색 탭 막대: 1 전체 · 2 입력 필요 · 3 확인 안 함 · 4 확인함 · 5 작업 중
+            // A4P 색 탭 막대: 1 전체 · 2 입력 필요 · 3 확인 안 함 · 4 입력 대기 · 5 작업 중 · 6 끝냄
             let mut per_cat: HashMap<&str, usize> = HashMap::new();
             for a in &state.agents {
                 *per_cat.entry(attention(a)).or_default() += 1;
             }
-            let mut x = 2;
-            for (i, (cat, label)) in TABS.iter().enumerate() {
-                let n = if *cat == "all" {
+            let count_of = |cat: &str| {
+                if cat == "all" {
                     state.agents.len()
                 } else {
                     per_cat.get(cat).copied().unwrap_or(0)
-                };
+                }
+            };
+            // 다 들어가지 않으면 짧은 이름으로 (탭 6개 · 80칸)
+            let full: usize = TABS
+                .iter()
+                .enumerate()
+                .map(|(i, (cat, label))| {
+                    crate::model::width(&format!(" {} {label}", i + 1))
+                        + format!(" {} ", count_of(cat)).len()
+                        + 1
+                })
+                .sum();
+            let compact = 2 + full > width;
+            let mut x = 2;
+            for (i, (cat, label)) in TABS.iter().enumerate() {
+                let n = count_of(cat);
+                let label = if compact { TAB_SHORT[i] } else { label };
                 let on = tab_on(self.tab, cat);
                 let style = match (*cat, on) {
                     ("all", true) => "tab:all:on".to_string(),
@@ -1520,9 +1538,9 @@ impl View {
                 width,
             );
         }
-        let mut legend = "  1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기";
+        let mut legend = "  1~6 탭   ↑↓←→ 고르기   Enter 그 칸으로   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기";
         if self.page_count > 1 && !self.zoom {
-            legend = "  1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   PgUp/PgDn 쪽 넘기기   z 자세히   / 찾기   Esc 닫기";
+            legend = "  1~6 탭   ↑↓←→ 고르기   Enter 그 칸으로   PgUp/PgDn 쪽 넘기기   z 자세히   / 찾기   Esc 닫기";
         }
         if self.searching {
             legend = "  글자를 치면 거르기   Enter 끝   Esc 지우기";
