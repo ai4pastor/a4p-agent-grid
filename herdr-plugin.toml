@@ -1,9 +1,10 @@
 # A4P 에이전트 상황판 — jeffarese/herdr-agent-grid v2.1.0(MIT)을 고친 판.
 # 바꾼 것: 위쪽 색 탭(1~5), 카드 색을 herdr-attention 분류로(빨강 입력 필요·노랑 확인 안 함·초록 확인함·파랑 작업 중), 한국어 표시.
+# A4P 핀(2.1.0-a4p.2): 0 📌 핀 탭 — 고른 세션을 정한 순서·붙인 이름으로, 숫자 1~9로 바로 간다. 사이드바에 `pin` 토큰.
 # 버전 뒤 -a4p.N: 원본 릴리스 실행 파일을 잘못 내려받지 않게 (cargo가 있으면 소스에서 빌드)
 id = "a4p-agent-grid"
 name = "A4P 에이전트 상황판"
-version = "2.1.0-a4p.1"
+version = "2.1.0-a4p.2"
 min_herdr_version = "0.9.0"
 description = "모든 에이전트를 카드로 한눈에: 입력 필요(빨강)·확인 안 함(노랑)·확인함(초록)·작업 중(파랑) 탭"
 platforms = ["linux", "macos", "windows"]
@@ -25,6 +26,28 @@ description = "모든 에이전트의 상태를 카드로 보고, 고른 칸으�
 contexts = ["global"]
 command = ["./bin/herdr-agent-grid", "open"]
 
+# A4P 핀 — 단축키는 config.toml에서: ⌥P = a4p-agent-grid.open-pins, ⌥⇧P = a4p-agent-grid.pin-current
+[[actions]]
+id = "open-pins"
+title = "📌 핀한 세션 보기"
+description = "핀한 세션만 정한 순서로 보고, 숫자 1~9로 바로 간다"
+contexts = ["global"]
+command = ["./bin/herdr-agent-grid", "open-pins"]
+
+[[actions]]
+id = "pin-current"
+title = "📌 지금 칸 핀하기"
+description = "지금 보던 에이전트 칸을 핀하고 이름을 붙인다"
+contexts = ["global"]
+command = ["./bin/herdr-agent-grid", "pin-current"]
+
+[[actions]]
+id = "pins-sync"
+title = "📌 핀 표시 다시 맞추기"
+description = "herdr를 다시 켠 뒤 등 — 핀한 칸의 사이드바 📌 표시를 다시 쓴다"
+contexts = ["global"]
+command = ["./bin/herdr-agent-grid", "pins-sync"]
+
 # Let the manifest select popup: some Herdr builds support it in the server
 # and manifest, but do not expose it in the CLI --placement enum.
 [[panes]]
@@ -35,3 +58,13 @@ placement = "popup"
 width = "100%"
 height = "100%"
 command = ["./bin/herdr-agent-grid"]
+
+# A4P 핀 탭으로 바로 열리는 상황판 (open-pins · pin-current가 연다)
+[[panes]]
+id = "pins"
+title = "📌 핀한 세션"
+description = "핀한 세션만, 정한 순서로"
+placement = "popup"
+width = "100%"
+height = "100%"
+command = ["./bin/herdr-agent-grid", "--tab", "pin"]

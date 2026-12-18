@@ -336,3 +336,142 @@ fn completed_filter_hides_parents_and_child_rows_without_changing_totals() {
     assert_eq!(view.items, vec![2]);
     assert_eq!(view.selected, "p2");
 }
+
+/// A4P 핀: 키 → 탭·이름 쓰기·순서 옮기기, 저장까지 (터미널 없이)
+#[test]
+fn pin_keys_follow_the_pin_tab_contract() {
+    use herdr_agent_grid::{app::pin_action, pins::PinStore, view::PIN_TAB};
+    let s = demo_state();
+    let mut v = View::new(false);
+    let mut pins = PinStore::open(None);
+    v.set_pins(&pins);
+    v.arrange(&s, 140, 38);
+    let press = |v: &mut View, k, m| key(v, &s, KeyEvent::new(k, m));
+    let plain = KeyModifiers::NONE;
+    // Tab·Shift+Tab은 탭을 돈다: 전체 → 입력 필요, 핀 ← 전체
+    assert!(matches!(
+        press(&mut v, KeyCode::Tab, plain),
+        Action::Continue
+    ));
+    assert_eq!(v.tab, "red");
+    press(&mut v, KeyCode::BackTab, KeyModifiers::SHIFT);
+    press(&mut v, KeyCode::BackTab, KeyModifiers::SHIFT);
+    assert_eq!(v.tab, PIN_TAB);
+    press(&mut v, KeyCode::BackTab, KeyModifiers::SHIFT);
+    assert_eq!(v.tab, "blue");
+    press(&mut v, KeyCode::Char('0'), plain);
+    assert_eq!(v.tab, PIN_TAB);
+    // 핀이 없으면 숫자는 안내만
+    assert!(matches!(
+        press(&mut v, KeyCode::Char('1'), plain),
+        Action::Continue
+    ));
+    assert!(v.message.contains("핀한 세션이 없습니다"));
+    // 핀 탭에서 숫자는 탭을 바꾸지 않는다 — Tab으로 전체 탭에 가서 셋을 핀
+    press(&mut v, KeyCode::Tab, plain);
+    assert_eq!(v.tab, "all");
+    v.arrange(&s, 140, 38);
+    for pane in ["w2:p1", "w3:p1", "w5:p1"] {
+        v.selected = pane.into();
+        let action = press(&mut v, KeyCode::Char('p'), plain);
+        assert!(matches!(action, Action::TogglePin));
+        let tokens = pin_action(&mut v, &mut pins, &s, &action);
+        assert_eq!(tokens, [(pane.to_string(), Some("📌".to_string()))]);
+    }
+    assert!(v.notice.contains("핀했습니다"));
+    // 핀 탭: 상태 순서가 아니라 핀 순서
+    press(&mut v, KeyCode::Char('0'), plain);
+    v.arrange(&s, 140, 38);
+    let order: Vec<_> = v
+        .items
+        .iter()
+        .map(|i| s.agents[*i].pane_id.as_str())
+        .collect();
+    assert_eq!(order, ["w2:p1", "w3:p1", "w5:p1"]);
+    // 숫자 2 = 둘째 핀으로 바로 (Enter와 같은 Focus)
+    assert!(matches!(
+        press(&mut v, KeyCode::Char('2'), plain),
+        Action::Focus
+    ));
+    assert_eq!(v.selected, "w3:p1");
+    assert!(matches!(
+        press(&mut v, KeyCode::Char('7'), plain),
+        Action::Continue
+    ));
+    assert!(v.message.contains("7번 핀이 없습니다"));
+    // ⇧↓ = 뒤로, 그냥 ↓ = 고르기만
+    let action = press(&mut v, KeyCode::Down, KeyModifiers::SHIFT);
+    assert!(matches!(action, Action::MovePin(1)));
+    assert!(pin_action(&mut v, &mut pins, &s, &action).is_empty());
+    let ids: Vec<_> = pins.pins.iter().map(|p| p.pane_id.as_str()).collect();
+    assert_eq!(ids, ["w2:p1", "w5:p1", "w3:p1"]);
+    assert!(matches!(
+        press(&mut v, KeyCode::Up, plain),
+        Action::Continue
+    ));
+    // n = 이름 쓰기: 한글·Backspace·Enter
+    v.selected = "w5:p1".into();
+    assert!(matches!(
+        press(&mut v, KeyCode::Char('n'), plain),
+        Action::PinForName
+    ));
+    assert_eq!(v.naming, "w5:p1");
+    for c in "설교 준비x".chars() {
+        press(&mut v, KeyCode::Char(c), plain);
+    }
+    press(&mut v, KeyCode::Backspace, plain);
+    // 이름 쓰는 동안 숫자·p는 글자다
+    assert_eq!(v.name_input, "설교 준비");
+    let action = press(&mut v, KeyCode::Enter, plain);
+    assert!(matches!(action, Action::Rename));
+    let tokens = pin_action(&mut v, &mut pins, &s, &action);
+    assert_eq!(
+        tokens,
+        [("w5:p1".to_string(), Some("📌 설교 준비".to_string()))]
+    );
+    assert!(v.naming.is_empty());
+    assert_eq!(pins.get("w5:p1").unwrap().name, "설교 준비");
+    let frame = herdr_agent_grid::app::plain_frame(&v.draw(&s, 140, 38, now(), 0.0), 140, 38);
+    assert!(frame.contains("설교 준비"), "{frame}");
+    // 핀 안 한 카드에 n = 먼저 핀하고 이름 쓰기, Esc = 이름만 그만
+    v.tab = "all";
+    v.selected = "w6:p1".into();
+    let action = press(&mut v, KeyCode::Char('n'), plain);
+    assert_eq!(
+        pin_action(&mut v, &mut pins, &s, &action),
+        [("w6:p1".to_string(), Some("📌".to_string()))]
+    );
+    press(&mut v, KeyCode::Esc, plain);
+    assert!(v.naming.is_empty());
+    assert_eq!(pins.pins.len(), 4);
+    // p 다시 = 핀 빼기 → 사이드바 표시 지우기
+    let action = press(&mut v, KeyCode::Char('p'), plain);
+    assert_eq!(
+        pin_action(&mut v, &mut pins, &s, &action),
+        [("w6:p1".to_string(), None)]
+    );
+    // 서브에이전트 카드에서는 핀하지 않는다
+    v.subagents = true;
+    assert!(matches!(
+        press(&mut v, KeyCode::Char('p'), plain),
+        Action::Continue
+    ));
+    assert!(v.message.contains("서브에이전트"));
+    // 좁은 화면에서도 핀 탭·긴 한글 이름·이름 쓰기 칸이 화면 밖으로 나가지 않는다
+    let mut all = PinStore::open(None);
+    for a in &s.agents {
+        all.pin(a);
+        all.rename(&a.pane_id, &"아주 긴 이름 ".repeat(6));
+    }
+    for (w, h) in [(1, 1), (2, 2), (12, 8), (20, 20), (80, 24), (140, 38)] {
+        let mut v = View::new(true);
+        v.set_pins(&all);
+        v.tab = PIN_TAB;
+        v.start_naming(&s.agents[0].pane_id);
+        v.name_input = "가".repeat(40);
+        for c in v.draw(&s, w, h, now(), 1.0) {
+            assert!(c.x + width(&c.text) <= w, "{w}x{h} {c:?}");
+            assert!(c.y < h);
+        }
+    }
+}

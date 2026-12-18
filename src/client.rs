@@ -221,4 +221,51 @@ impl Client {
         self.call("agent.focus", json!({"target":id}), &["agent", "focus", id])
             .map(|_| ())
     }
+    /// A4P: 답의 내용은 필요 없고 성공만 확인하면 되는 요청.
+    /// CLI는 끝 상태(0)만 보고, 소켓은 error가 없으면 성공으로 친다.
+    pub fn call_ok(&self, method: &str, params: Value, cli: &[&str]) -> Result<()> {
+        if let Some(path) = &self.socket_path {
+            let raw = socket_request(path, method, params, self.timeout)?;
+            let response: Value = serde_json::from_slice(&raw).map_err(|_| {
+                crate::model::clean(&String::from_utf8_lossy(&raw))
+                    .chars()
+                    .take(500)
+                    .collect::<String>()
+            })?;
+            if let Some(error) = response.get("error").filter(|e| !e.is_null()) {
+                return Err(error["message"]
+                    .as_str()
+                    .map(str::to_owned)
+                    .unwrap_or(error.to_string()));
+            }
+            return Ok(());
+        }
+        let (ok, out, err) = command(&self.bin, cli, self.timeout)?;
+        if ok {
+            Ok(())
+        } else {
+            let text = if err.is_empty() { out } else { err };
+            Err(crate::model::clean(&String::from_utf8_lossy(&text))
+                .trim()
+                .chars()
+                .take(500)
+                .collect())
+        }
+    }
+    /// A4P 핀: herdr 사이드바에 `pin` 표시 글자를 쓴다(Some) 또는 지운다(None).
+    /// `herdr pane report-metadata <칸> --source user:a4p-pin --token pin=…|--clear-token pin`과 같다.
+    pub fn report_pin(&self, pane: &str, value: Option<&str>) -> Result<()> {
+        use crate::pins::{SOURCE, TOKEN};
+        let token = value.map(|v| format!("{TOKEN}={v}"));
+        let mut cli = vec!["pane", "report-metadata", pane, "--source", SOURCE];
+        match &token {
+            Some(t) => cli.extend(["--token", t.as_str()]),
+            None => cli.extend(["--clear-token", TOKEN]),
+        }
+        self.call_ok(
+            "pane.report_metadata",
+            json!({"pane_id":pane,"source":SOURCE,"tokens":{TOKEN:value}}),
+            &cli,
+        )
+    }
 }

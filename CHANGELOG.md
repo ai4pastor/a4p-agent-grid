@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.1.0-a4p.2 — 2026-12-18 (A4P)
+
+- 📌 **핀 탭**(`0`, 맨 앞 탭): 고른 세션만, 내가 정한 순서(상태로 다시 줄 세우지 않음)와 붙인 이름으로.
+  핀 탭에서 숫자 `1`~`9` = 그 번호의 세션으로 바로 간다. 탭 줄 클릭도 된다. 핀이 없으면 안내 한 줄.
+- 키: `p` 핀하기/빼기 · `n` 이름 붙이기(한글, 40글자까지, 비우면 지우기) · 핀 탭에서 `Shift+↑↓`(`Shift+←→`) 순서 옮기기.
+  `Tab`·`Shift+Tab`은 이제 카드 고르기가 아니라 탭 돌기(핀 → 전체 → 색 탭 넷). 카드 고르기는 화살표·`hjkl`.
+- 핀은 `pins.json`(`$HERDR_PLUGIN_STATE_DIR`, 없으면 `~/.local/state/herdr/plugins/a4p-agent-grid/`)에 임시 파일 → 이름 바꾸기로 저장.
+  깨진 파일은 빈 목록으로, 다른 창이 고치면 다시 읽는다.
+- 저절로 빠짐: 칸이 새로 고침 두 번 잇따라 안 보이면 뺀다(빈 스냅숏은 세지 않음). 같은 세션(`session_ref`)이 다른 칸에 있으면 따라간다.
+- 사이드바 표시: 핀한 칸에 `pin` 토큰(「📌 이름」, 출처 `user:a4p-pin`)을 쓰고 빼면 지운다(소켓 `pane.report_metadata`, 없으면 CLI).
+- 새 herdr 동작 `open-pins`(핀 탭 창 `pins`) · `pin-current`(지금 칸 핀 + 이름 쓰기로 열기) · `pins-sync`(사이드바 표시 다시 쓰기),
+  상황판 옵션 `--tab pin|all|red|yellow|green|blue`. `open`은 그대로.
+- 좁은 화면(80칸)에서는 탭 이름·아래 안내줄을 짧게.
+
 ## 2.1.0 — 2026-10-16
 
 - Support Windows ([#1](https://github.com/jeffarese/herdr-agent-grid/issues/1)):

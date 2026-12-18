@@ -55,6 +55,17 @@ pub const TABS: [(&str, &str); 5] = [
     ("green", "✓ 확인함"),
     ("blue", "◐ 작업 중"),
 ];
+/// A4P 핀 탭 (숫자 0): 핀한 세션만, 사용자가 정한 순서로
+pub const PIN_TAB: &str = "pin";
+pub const PIN_LABEL: &str = "📌 핀";
+/// 좁은 화면(80칸 등)에서 탭 여섯이 한 줄에 다 들어가도록 쓰는 짧은 이름 (핀, 그다음 TABS 순서)
+const TAB_SHORT: [&str; 6] = [PIN_LABEL, "전체", "█ 입력", "█ 안봄", "✓ 확인", "◐ 작업"];
+/// Tab·Shift+Tab으로 도는 순서: 핀 → 전체 → 색 탭 넷
+pub const TAB_ORDER: [&str; 6] = [PIN_TAB, "all", "red", "yellow", "green", "blue"];
+/// `--tab` 값 → 탭 이름
+pub fn tab_named(name: &str) -> Option<&'static str> {
+    TAB_ORDER.into_iter().find(|t| *t == name)
+}
 fn tab_on(tab: &str, cat: &str) -> bool {
     tab == cat || (cat == "all" && tab.is_empty())
 }
@@ -251,8 +262,20 @@ fn wrap_cells(text: &str, width: usize) -> Vec<String> {
     lines
 }
 
-/// 카드 배치를 다시 계산할지 가르는 값(원본 7칸 + A4P 색 탭 이름)
-type ArrangementKey = (u64, usize, usize, String, String, bool, bool, &'static str);
+/// 카드 배치를 다시 계산할지 가르는 값(원본 7칸 + A4P 색 탭 이름 + A4P 핀 판 번호)
+type ArrangementKey = (
+    u64,
+    usize,
+    usize,
+    String,
+    String,
+    bool,
+    bool,
+    &'static str,
+    u64,
+);
+/// 카드 목록을 다시 거를지 가르는 값(원본 3칸 + A4P 색 탭 이름 + A4P 핀 판 번호)
+type InventoryKey = (u64, String, bool, &'static str, u64);
 
 #[derive(Default)]
 pub struct View {
@@ -281,11 +304,20 @@ pub struct View {
     pub scope_label: String,
     /// The agent card selected before entering the subagents view.
     pub return_to: String,
-    /// A4P 색 탭: "all"(빈 값도 전체)·"red"·"yellow"·"green"·"blue"
+    /// A4P 색 탭: "pin"·"all"(빈 값도 전체)·"red"·"yellow"·"green"·"blue"
     pub tab: &'static str,
     pub tab_buttons: Vec<(Rect, &'static str)>,
+    /// A4P 핀 목록(순서대로)과 칸 → 자리 번호
+    pub pins: Vec<crate::pins::Pin>,
+    pin_pos: HashMap<String, usize>,
+    pins_rev: u64,
+    /// A4P 핀 이름 쓰는 중인 칸(빈 값 = 안 씀)과 쓰고 있는 글자
+    pub naming: String,
+    pub name_input: String,
+    /// A4P: 알림 한 줄(핀했습니다 등) — 다음 키를 누르면 사라진다
+    pub notice: String,
     indices: HashMap<String, usize>,
-    inventory_key: Option<(u64, String, bool, &'static str)>,
+    inventory_key: Option<InventoryKey>,
     arrangement_key: Option<ArrangementKey>,
     overview_revision: Option<u64>,
     overview_value: (HashMap<String, usize>, String),
@@ -299,6 +331,38 @@ impl View {
     }
     pub fn index(&self) -> usize {
         *self.indices.get(&self.selected).unwrap_or(&0)
+    }
+    /// A4P 핀: 저장된 핀 목록을 화면에 들인다
+    pub fn set_pins(&mut self, store: &crate::pins::PinStore) {
+        self.pins = store.pins.clone();
+        self.pin_pos = self
+            .pins
+            .iter()
+            .enumerate()
+            .map(|(i, p)| (p.pane_id.clone(), i))
+            .collect();
+        self.pins_rev = store.revision;
+    }
+    pub fn pin_of(&self, pane: &str) -> Option<&crate::pins::Pin> {
+        self.pin_pos.get(pane).map(|i| &self.pins[*i])
+    }
+    /// 지금 핀 탭인가 (서브에이전트 카드 보기에서는 탭이 없다)
+    pub fn on_pin_tab(&self) -> bool {
+        !self.subagents && self.tab == PIN_TAB
+    }
+    /// A4P: Tab·Shift+Tab으로 탭 돌기
+    pub fn cycle_tab(&mut self, delta: isize) {
+        let now = if self.tab.is_empty() { "all" } else { self.tab };
+        let i = TAB_ORDER.iter().position(|t| *t == now).unwrap_or(1) as isize;
+        self.tab = TAB_ORDER[(i + delta).rem_euclid(TAB_ORDER.len() as isize) as usize];
+    }
+    /// A4P 핀: 이름 쓰기 시작 — 이미 붙인 이름이 있으면 그것부터 고친다
+    pub fn start_naming(&mut self, pane: &str) {
+        self.naming = pane.into();
+        self.name_input = self
+            .pin_of(pane)
+            .map(|p| p.name.clone())
+            .unwrap_or_default();
     }
     pub fn move_by(&mut self, state: &State, delta: isize, wrap: bool) {
         if self.items.is_empty() {
@@ -411,19 +475,30 @@ impl View {
             self.zoom,
             self.hide_completed,
             self.tab,
+            self.pins_rev,
         );
         if state.revision != 0 && self.arrangement_key.as_ref() == Some(&key) {
             return;
         }
         let query = casefold(&self.query);
-        let inv = (state.revision, query.clone(), self.hide_completed, self.tab);
+        let inv = (
+            state.revision,
+            query.clone(),
+            self.hide_completed,
+            self.tab,
+            self.pins_rev,
+        );
+        // A4P 핀 탭: 핀한 세션만, 핀 순서 그대로(상태로 다시 줄 세우지 않는다)
+        let pin_tab = self.on_pin_tab();
         if state.revision == 0 || self.inventory_key.as_ref() != Some(&inv) {
             self.items = state
                 .agents
                 .iter()
                 .enumerate()
                 .filter(|(_, a)| {
-                    !self.hide_completed
+                    // 핀 탭은 끝난 카드 숨기기와 상관없이 늘 같은 목록
+                    pin_tab
+                        || !self.hide_completed
                         || !completed_or_stale(&a.status)
                         || state.metrics.get(&a.pane_id).is_some_and(|m| {
                             m.subagents.iter().any(|c| !completed_or_stale(&c.status))
@@ -447,13 +522,20 @@ impl View {
                         .contains(&query)
                 })
                 .filter(|(_, a)| {
-                    self.subagents || tab_on(self.tab, "all") || attention(a) == self.tab
+                    if pin_tab {
+                        self.pin_pos.contains_key(&a.pane_id)
+                    } else {
+                        self.subagents || tab_on(self.tab, "all") || attention(a) == self.tab
+                    }
                 })
                 .map(|(i, _)| i)
                 .collect();
             if self.subagents {
                 self.items
                     .sort_by_key(|i| state.agents[*i].status != "working");
+            } else if pin_tab {
+                self.items
+                    .sort_by_key(|i| self.pin_pos.get(&state.agents[*i].pane_id).copied());
             } else {
                 self.items
                     .sort_by_key(|i| attention_rank(attention(&state.agents[*i])));
@@ -465,6 +547,10 @@ impl View {
                 .map(|(i, n)| (state.agents[*n].pane_id.clone(), i))
                 .collect();
             self.inventory_key = Some(inv);
+        }
+        // A4P 핀 이름 쓰는 중(pin-current로 열었을 때도)에는 그 카드를 고른 채로 둔다
+        if !self.naming.is_empty() && self.indices.contains_key(&self.naming) {
+            self.selected = self.naming.clone();
         }
         if !self.indices.contains_key(&self.selected) {
             self.selected = self
@@ -503,6 +589,7 @@ impl View {
             self.zoom,
             self.hide_completed,
             self.tab,
+            self.pins_rev,
         ));
     }
     pub fn animating(&self, state: &State) -> bool {
@@ -694,31 +781,49 @@ impl View {
                 }
             }
         } else {
-            // A4P 색 탭 막대: 1 전체 · 2 입력 필요 · 3 확인 안 함 · 4 확인함 · 5 작업 중
+            // A4P 탭 막대: 0 📌 핀 · 1 전체 · 2 입력 필요 · 3 확인 안 함 · 4 확인함 · 5 작업 중
             let mut per_cat: HashMap<&str, usize> = HashMap::new();
+            let mut pinned = 0;
             for a in &state.agents {
                 *per_cat.entry(attention(a)).or_default() += 1;
+                pinned += usize::from(self.pin_pos.contains_key(&a.pane_id));
             }
+            let count_of = |cat: &str| match cat {
+                PIN_TAB => pinned,
+                "all" => state.agents.len(),
+                _ => per_cat.get(cat).copied().unwrap_or(0),
+            };
+            let tabs: Vec<_> = std::iter::once((PIN_TAB, PIN_LABEL))
+                .chain(TABS.iter().copied())
+                .collect();
+            // 다 들어가지 않으면 짧은 이름으로 (탭 여섯 · 80칸)
+            let full: usize = tabs
+                .iter()
+                .enumerate()
+                .map(|(i, (cat, label))| {
+                    crate::model::width(&format!(" {i} {label}"))
+                        + format!(" {} ", count_of(cat)).len()
+                        + 1
+                })
+                .sum();
+            let compact = 2 + full > width;
             let mut x = 2;
-            for (i, (cat, label)) in TABS.iter().enumerate() {
-                let n = if *cat == "all" {
-                    state.agents.len()
-                } else {
-                    per_cat.get(cat).copied().unwrap_or(0)
-                };
+            for (i, (cat, label)) in tabs.into_iter().enumerate() {
+                let n = count_of(cat);
+                let label = if compact { TAB_SHORT[i] } else { label };
                 let on = tab_on(self.tab, cat);
-                let style = match (*cat, on) {
-                    ("all", true) => "tab:all:on".to_string(),
-                    ("all", false) => "tab:all".to_string(),
+                let style = match (cat, on) {
+                    ("all" | PIN_TAB, true) => format!("tab:{cat}:on"),
+                    ("all" | PIN_TAB, false) => format!("tab:{cat}"),
                     (_, true) => format!("att:{cat}:bar"),
                     (_, false) => format!("att:{cat}"),
                 };
-                let head = format!(" {} {label}", i + 1);
+                let head = format!(" {i} {label}");
                 let count = format!(" {n} ");
                 let hw = crate::model::width(&head);
                 p.put(x, 1, &head, &style, hw);
                 // 입력 필요는 고르지 않은 탭이어도 숫자를 빨간 막대로 — 놓치지 않게
-                let count_style = if *cat == "red" && n > 0 && !on {
+                let count_style = if cat == "red" && n > 0 && !on {
                     "att:red:bar".to_string()
                 } else {
                     style.clone()
@@ -820,6 +925,12 @@ impl View {
                     "No active subagents · Show completed/stale to restore cards"
                 } else if self.subagents && self.query.is_empty() {
                     "No subagents yet · a toggles this agent / all agents"
+                } else if self.on_pin_tab() && self.query.is_empty() {
+                    if self.pins.is_empty() {
+                        "핀한 세션이 없습니다 — 카드를 고르고 p 를 누르세요"
+                    } else {
+                        "핀한 세션이 지금 하나도 열려 있지 않습니다 — Tab 으로 다른 탭"
+                    }
                 } else if self.hide_completed && self.query.is_empty() {
                     "No active agents · Show completed/stale to restore cards"
                 } else if self.query.is_empty() {
@@ -912,12 +1023,29 @@ impl View {
                 p.put(x, y + row, ver, &border, 1);
                 p.put(x + w - 1, y + row, ver, &border, 1);
             }
-            let number = self.indices[&a.pane_id] + 1;
+            // A4P 핀: 핀 탭에서는 번호 = 핀 순서, 이름 = 붙인 이름(없으면 원래 제목).
+            // 다른 탭에서도 핀한 카드는 📌 와 붙인 이름을 보인다.
+            let pin_tab = self.on_pin_tab();
+            let pin = if self.subagents {
+                None
+            } else {
+                self.pin_of(&a.pane_id)
+            };
+            let named = pin.is_some_and(|p| !p.name.is_empty());
+            let number = match (pin_tab, pin) {
+                (true, Some(_)) => self.pin_pos[&a.pane_id] + 1,
+                _ => self.indices[&a.pane_id] + 1,
+            };
+            let label = match (pin_tab, pin) {
+                (true, Some(p)) => p.label(&a.title).to_owned(),
+                (false, Some(p)) => format!("📌 {}", p.label(&a.name)),
+                _ => a.name.clone(),
+            };
             if !cat.is_empty() && (selected || matches!(cat, "red" | "yellow")) {
                 // 색 막대 제목줄: 고른 카드, 그리고 입력 필요·확인 안 함 카드는 늘
                 let mark = if selected { "▶ " } else { "" };
                 let text = padded(
-                    &format!(" {mark}{}  {number:02}  {} ", attention_label(cat), a.name),
+                    &format!(" {mark}{}  {number:02}  {label} ", attention_label(cat)),
                     w - 4,
                 );
                 p.put(x + 2, y, text, format!("att:{cat}:bar"), w - 4);
@@ -925,20 +1053,19 @@ impl View {
                 p.put(
                     x + 2,
                     y,
-                    format!("   {number:02}  {} ", a.name),
+                    format!("   {number:02}  {label} "),
                     format!("att:{cat}"),
                     w - 5,
                 );
             } else if selected {
                 let tag = if w >= 30 { " SELECTED " } else { "" };
-                let title =
-                    padded(&format!(" ▶ {number:02}  {} ", a.name), w - 4 - tag.len()) + tag;
+                let title = padded(&format!(" ▶ {number:02}  {label} "), w - 4 - tag.len()) + tag;
                 p.put(x + 2, y, title, format!("selection:{ss}"), w - 4);
             } else {
                 p.put(
                     x + 2,
                     y,
-                    format!("   {number:02}  {} ", a.name),
+                    format!("   {number:02}  {label} "),
                     if matches!(a.status.as_str(), "working" | "blocked" | "done") {
                         &border
                     } else {
@@ -962,7 +1089,15 @@ impl View {
                 "title",
                 w - 6,
             );
-            p.inside(r, 2, &a.title, if settled { "settled" } else { "title" });
+            // 핀 탭에서 이름을 붙였으면 원래 제목은 흐리게 둘째 줄에
+            let title_style = if pin_tab && named {
+                "muted"
+            } else if settled {
+                "settled"
+            } else {
+                "title"
+            };
+            p.inside(r, 2, &a.title, title_style);
             let age = duration(m.started_at.map(|t| m.ended_at.unwrap_or(now) - t));
             let last_age = duration(m.call_at.map(|t| now - t));
             let mut call = if m.last_call.is_empty() {
@@ -1472,7 +1607,16 @@ impl View {
                 }
             }
         }
-        if self.searching || !self.query.is_empty() {
+        if !self.naming.is_empty() {
+            // A4P 핀 이름 쓰기 칸 (찾기 칸과 같은 모양)
+            p.put(
+                0,
+                height - 2,
+                format!("  📌 이름: {}▏", self.name_input),
+                "selected",
+                width,
+            );
+        } else if self.searching || !self.query.is_empty() {
             p.put(
                 0,
                 height - 2,
@@ -1492,6 +1636,8 @@ impl View {
                 "blocked",
                 width,
             );
+        } else if !self.notice.is_empty() {
+            p.put(0, height - 2, format!("  {}", self.notice), "accent", width);
         } else if let Some(i) = self.items.get(self.index()) {
             let a = &state.agents[*i];
             let m = state.metrics.get(&a.pane_id).unwrap_or(&empty);
@@ -1520,11 +1666,31 @@ impl View {
                 width,
             );
         }
-        let mut legend = "  1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기";
-        if self.page_count > 1 && !self.zoom {
-            legend = "  1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   PgUp/PgDn 쪽 넘기기   z 자세히   / 찾기   Esc 닫기";
-        }
-        if self.searching {
+        // A4P: 핀 탭은 핀 안내, 다른 탭은 앞에 「0 핀」·뒤에 「p 핀 n 이름」. 화면이 좁으면 짧은 안내.
+        let (full, short) = if self.on_pin_tab() {
+            (
+                "  1~9 그 세션으로   Enter 그 칸으로   Tab 탭   p 핀 풀기   n 이름   ⇧↑↓ 순서   Esc 닫기",
+                "  1~9 그 세션  Tab 탭  p 풀기  n 이름  ⇧↑↓ 순서  Esc 닫기",
+            )
+        } else if self.page_count > 1 && !self.zoom {
+            (
+                "  0 핀   1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   PgUp/PgDn 쪽 넘기기   p 핀   n 이름   z 자세히   / 찾기   Esc 닫기",
+                "  0 핀  1~5 탭  Enter 그 칸  PgUp/PgDn 쪽  p 핀  n 이름  Esc 닫기",
+            )
+        } else {
+            (
+                "  0 핀   1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   p 핀   n 이름   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기",
+                "  0 핀  1~5 탭  Enter 그 칸  p 핀  n 이름  / 찾기  Esc 닫기",
+            )
+        };
+        let mut legend = if crate::model::width(full) <= width {
+            full
+        } else {
+            short
+        };
+        if !self.naming.is_empty() {
+            legend = "  이름을 쓰고 Enter 저장   비우고 Enter = 이름 지우기   Esc 취소";
+        } else if self.searching {
             legend = "  글자를 치면 거르기   Enter 끝   Esc 지우기";
         } else if self.zoom && self.child_count > 0 {
             legend = "  PgUp/PgDn scroll subagents   ←→ agent   Enter open   z grid   / filter   Esc back";

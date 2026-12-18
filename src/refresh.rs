@@ -1,6 +1,6 @@
 use crate::{
     client::Client,
-    model::{State, agents_from, clean, now},
+    model::{State, agents_from, clean, now, panes_from},
     sessions::Telemetry,
     telemetry::screen_call,
 };
@@ -59,6 +59,7 @@ impl Refresher {
                             state.errors.retain(|p, _| unchanged.contains(p));
                             state.metrics.retain(|p, _| unchanged.contains(p));
                             state.agents = agents.clone();
+                            state.panes = panes_from(&snapshot);
                             state.error.clear();
                             state.updated = now();
                             state.revision += 1;

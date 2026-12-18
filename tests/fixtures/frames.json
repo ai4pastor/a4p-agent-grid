@@ -14,15 +14,15 @@
         "y": 0
       },
       {
-        "style": "tab:all:on",
-        "text": " 1 전체",
+        "style": "tab:pin",
+        "text": " 0 📌 핀",
         "x": 2,
         "y": 1
       },
       {
-        "style": "tab:all:on",
-        "text": " 6 ",
-        "x": 9,
+        "style": "tab:pin",
+        "text": " …",
+        "x": 10,
         "y": 1
       },
       {
@@ -93,7 +93,7 @@
       },
       {
         "style": "muted",
-        "text": "  1~5 탭   …",
+        "text": "  0 핀  1~5…",
         "x": 0,
         "y": 7
       }
@@ -117,15 +117,15 @@
         "y": 0
       },
       {
-        "style": "tab:all:on",
-        "text": " 1 전체",
+        "style": "tab:pin",
+        "text": " 0 📌 핀",
         "x": 2,
         "y": 1
       },
       {
-        "style": "tab:all:on",
-        "text": " 6 ",
-        "x": 9,
+        "style": "tab:pin",
+        "text": " …",
+        "x": 10,
         "y": 1
       },
       {
@@ -196,7 +196,7 @@
       },
       {
         "style": "muted",
-        "text": "  1~5 탭   …",
+        "text": "  0 핀  1~5…",
         "x": 0,
         "y": 7
       }
@@ -226,63 +226,75 @@
         "y": 0
       },
       {
+        "style": "tab:pin",
+        "text": " 0 📌 핀",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "style": "tab:pin",
+        "text": " 0 ",
+        "x": 10,
+        "y": 1
+      },
+      {
         "style": "tab:all:on",
         "text": " 1 전체",
-        "x": 2,
+        "x": 14,
         "y": 1
       },
       {
         "style": "tab:all:on",
         "text": " 6 ",
-        "x": 9,
+        "x": 21,
         "y": 1
       },
       {
         "style": "att:red",
-        "text": " 2 █ 입력 필요",
-        "x": 13,
+        "text": " 2 █ 입력",
+        "x": 25,
         "y": 1
       },
       {
         "style": "att:red:bar",
         "text": " 1 ",
-        "x": 27,
+        "x": 34,
         "y": 1
       },
       {
         "style": "att:yellow",
-        "text": " 3 █ 확인 안 함",
-        "x": 31,
+        "text": " 3 █ 안봄",
+        "x": 38,
         "y": 1
       },
       {
         "style": "att:yellow",
         "text": " 1 ",
-        "x": 46,
+        "x": 47,
         "y": 1
       },
       {
         "style": "att:green",
-        "text": " 4 ✓ 확인함",
-        "x": 50,
+        "text": " 4 ✓ 확인",
+        "x": 51,
         "y": 1
       },
       {
         "style": "att:green",
         "text": " 1 ",
-        "x": 61,
+        "x": 60,
         "y": 1
       },
       {
         "style": "att:blue",
-        "text": " 5 ◐ 작업 중",
-        "x": 65,
+        "text": " 5 ◐ 작업",
+        "x": 64,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 3 ",
-        "x": 77,
+        "x": 73,
         "y": 1
       },
       {
@@ -869,7 +881,7 @@
       },
       {
         "style": "muted",
-        "text": "  1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   PgUp/PgDn 쪽 넘기기   z 자세히   / …",
+        "text": "  0 핀  1~5 탭  Enter 그 칸  PgUp/PgDn 쪽  p 핀  n 이름  Esc 닫기",
         "x": 0,
         "y": 23
       }
@@ -899,63 +911,75 @@
         "y": 0
       },
       {
+        "style": "tab:pin",
+        "text": " 0 📌 핀",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "style": "tab:pin",
+        "text": " 0 ",
+        "x": 10,
+        "y": 1
+      },
+      {
         "style": "tab:all:on",
         "text": " 1 전체",
-        "x": 2,
+        "x": 14,
         "y": 1
       },
       {
         "style": "tab:all:on",
         "text": " 6 ",
-        "x": 9,
+        "x": 21,
         "y": 1
       },
       {
         "style": "att:red",
-        "text": " 2 █ 입력 필요",
-        "x": 13,
+        "text": " 2 █ 입력",
+        "x": 25,
         "y": 1
       },
       {
         "style": "att:red:bar",
         "text": " 1 ",
-        "x": 27,
+        "x": 34,
         "y": 1
       },
       {
         "style": "att:yellow",
-        "text": " 3 █ 확인 안 함",
-        "x": 31,
+        "text": " 3 █ 안봄",
+        "x": 38,
         "y": 1
       },
       {
         "style": "att:yellow",
         "text": " 1 ",
-        "x": 46,
+        "x": 47,
         "y": 1
       },
       {
         "style": "att:green",
-        "text": " 4 ✓ 확인함",
-        "x": 50,
+        "text": " 4 ✓ 확인",
+        "x": 51,
         "y": 1
       },
       {
         "style": "att:green",
         "text": " 1 ",
-        "x": 61,
+        "x": 60,
         "y": 1
       },
       {
         "style": "att:blue",
-        "text": " 5 ◐ 작업 중",
-        "x": 65,
+        "text": " 5 ◐ 작업",
+        "x": 64,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 3 ",
-        "x": 77,
+        "x": 73,
         "y": 1
       },
       {
@@ -1326,7 +1350,7 @@
       },
       {
         "style": "muted",
-        "text": "  1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   z 자세히   s 서브에이전트   / 찾기  …",
+        "text": "  0 핀  1~5 탭  Enter 그 칸  p 핀  n 이름  / 찾기  Esc 닫기",
         "x": 0,
         "y": 23
       }
@@ -1356,63 +1380,75 @@
         "y": 0
       },
       {
+        "style": "tab:pin",
+        "text": " 0 📌 핀",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "style": "tab:pin",
+        "text": " 0 ",
+        "x": 10,
+        "y": 1
+      },
+      {
         "style": "tab:all:on",
         "text": " 1 전체",
-        "x": 2,
+        "x": 14,
         "y": 1
       },
       {
         "style": "tab:all:on",
         "text": " 6 ",
-        "x": 9,
+        "x": 21,
         "y": 1
       },
       {
         "style": "att:red",
         "text": " 2 █ 입력 필요",
-        "x": 13,
+        "x": 25,
         "y": 1
       },
       {
         "style": "att:red:bar",
         "text": " 1 ",
-        "x": 27,
+        "x": 39,
         "y": 1
       },
       {
         "style": "att:yellow",
         "text": " 3 █ 확인 안 함",
-        "x": 31,
+        "x": 43,
         "y": 1
       },
       {
         "style": "att:yellow",
         "text": " 1 ",
-        "x": 46,
+        "x": 58,
         "y": 1
       },
       {
         "style": "att:green",
         "text": " 4 ✓ 확인함",
-        "x": 50,
+        "x": 62,
         "y": 1
       },
       {
         "style": "att:green",
         "text": " 1 ",
-        "x": 61,
+        "x": 73,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 5 ◐ 작업 중",
-        "x": 65,
+        "x": 77,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 3 ",
-        "x": 77,
+        "x": 89,
         "y": 1
       },
       {
@@ -3277,7 +3313,7 @@
       },
       {
         "style": "muted",
-        "text": "  1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기",
+        "text": "  0 핀   1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   p 핀   n 이름   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기",
         "x": 0,
         "y": 37
       }
@@ -3313,63 +3349,75 @@
         "y": 0
       },
       {
+        "style": "tab:pin",
+        "text": " 0 📌 핀",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "style": "tab:pin",
+        "text": " 0 ",
+        "x": 10,
+        "y": 1
+      },
+      {
         "style": "tab:all:on",
         "text": " 1 전체",
-        "x": 2,
+        "x": 14,
         "y": 1
       },
       {
         "style": "tab:all:on",
         "text": " 6 ",
-        "x": 9,
+        "x": 21,
         "y": 1
       },
       {
         "style": "att:red",
         "text": " 2 █ 입력 필요",
-        "x": 13,
+        "x": 25,
         "y": 1
       },
       {
         "style": "att:red:bar",
         "text": " 1 ",
-        "x": 27,
+        "x": 39,
         "y": 1
       },
       {
         "style": "att:yellow",
         "text": " 3 █ 확인 안 함",
-        "x": 31,
+        "x": 43,
         "y": 1
       },
       {
         "style": "att:yellow",
         "text": " 1 ",
-        "x": 46,
+        "x": 58,
         "y": 1
       },
       {
         "style": "att:green",
         "text": " 4 ✓ 확인함",
-        "x": 50,
+        "x": 62,
         "y": 1
       },
       {
         "style": "att:green",
         "text": " 1 ",
-        "x": 61,
+        "x": 73,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 5 ◐ 작업 중",
-        "x": 65,
+        "x": 77,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 3 ",
-        "x": 77,
+        "x": 89,
         "y": 1
       },
       {
@@ -3968,7 +4016,7 @@
       },
       {
         "style": "muted",
-        "text": "  1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기",
+        "text": "  0 핀   1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   p 핀   n 이름   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기",
         "x": 0,
         "y": 37
       }
@@ -3998,63 +4046,75 @@
         "y": 0
       },
       {
+        "style": "tab:pin",
+        "text": " 0 📌 핀",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "style": "tab:pin",
+        "text": " 0 ",
+        "x": 10,
+        "y": 1
+      },
+      {
         "style": "tab:all:on",
         "text": " 1 전체",
-        "x": 2,
+        "x": 14,
         "y": 1
       },
       {
         "style": "tab:all:on",
         "text": " 6 ",
-        "x": 9,
+        "x": 21,
         "y": 1
       },
       {
         "style": "att:red",
         "text": " 2 █ 입력 필요",
-        "x": 13,
+        "x": 25,
         "y": 1
       },
       {
         "style": "att:red:bar",
         "text": " 1 ",
-        "x": 27,
+        "x": 39,
         "y": 1
       },
       {
         "style": "att:yellow",
         "text": " 3 █ 확인 안 함",
-        "x": 31,
+        "x": 43,
         "y": 1
       },
       {
         "style": "att:yellow",
         "text": " 1 ",
-        "x": 46,
+        "x": 58,
         "y": 1
       },
       {
         "style": "att:green",
         "text": " 4 ✓ 확인함",
-        "x": 50,
+        "x": 62,
         "y": 1
       },
       {
         "style": "att:green",
         "text": " 1 ",
-        "x": 61,
+        "x": 73,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 5 ◐ 작업 중",
-        "x": 65,
+        "x": 77,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 3 ",
-        "x": 77,
+        "x": 89,
         "y": 1
       },
       {
@@ -6873,7 +6933,7 @@
       },
       {
         "style": "muted",
-        "text": "  1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기",
+        "text": "  0 핀   1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   p 핀   n 이름   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기",
         "x": 0,
         "y": 63
       }
@@ -6909,63 +6969,75 @@
         "y": 0
       },
       {
+        "style": "tab:pin",
+        "text": " 0 📌 핀",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "style": "tab:pin",
+        "text": " 0 ",
+        "x": 10,
+        "y": 1
+      },
+      {
         "style": "tab:all:on",
         "text": " 1 전체",
-        "x": 2,
+        "x": 14,
         "y": 1
       },
       {
         "style": "tab:all:on",
         "text": " 6 ",
-        "x": 9,
+        "x": 21,
         "y": 1
       },
       {
         "style": "att:red",
         "text": " 2 █ 입력 필요",
-        "x": 13,
+        "x": 25,
         "y": 1
       },
       {
         "style": "att:red:bar",
         "text": " 1 ",
-        "x": 27,
+        "x": 39,
         "y": 1
       },
       {
         "style": "att:yellow",
         "text": " 3 █ 확인 안 함",
-        "x": 31,
+        "x": 43,
         "y": 1
       },
       {
         "style": "att:yellow",
         "text": " 1 ",
-        "x": 46,
+        "x": 58,
         "y": 1
       },
       {
         "style": "att:green",
         "text": " 4 ✓ 확인함",
-        "x": 50,
+        "x": 62,
         "y": 1
       },
       {
         "style": "att:green",
         "text": " 1 ",
-        "x": 61,
+        "x": 73,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 5 ◐ 작업 중",
-        "x": 65,
+        "x": 77,
         "y": 1
       },
       {
         "style": "att:blue",
         "text": " 3 ",
-        "x": 77,
+        "x": 89,
         "y": 1
       },
       {
@@ -7876,7 +7948,7 @@
       },
       {
         "style": "muted",
-        "text": "  1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기",
+        "text": "  0 핀   1~5 탭   ↑↓←→ 고르기   Enter 그 칸으로   p 핀   n 이름   z 자세히   s 서브에이전트   / 찾기   r 새로고침   Esc 닫기",
         "x": 0,
         "y": 63
       }

@@ -100,6 +100,9 @@ pub struct State {
     pub updated: f64,
     pub metrics: HashMap<String, Metrics>,
     pub revision: u64,
+    /// A4P 핀: 스냅숏에 있는 모든 칸(에이전트가 없는 칸 포함) — 핀을 뺄지 가를 때 쓴다
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub panes: Vec<String>,
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -353,6 +356,20 @@ impl Agent {
         ))
         .unwrap()
     }
+}
+/// A4P 핀: 스냅숏의 칸 번호 전부
+pub fn panes_from(snapshot: &serde_json::Value) -> Vec<String> {
+    snapshot["panes"]
+        .as_array()
+        .map(|panes| {
+            panes
+                .iter()
+                .filter_map(|p| p["pane_id"].as_str())
+                .filter(|s| !s.is_empty())
+                .map(str::to_owned)
+                .collect()
+        })
+        .unwrap_or_default()
 }
 pub fn agents_from(snapshot: &serde_json::Value) -> Vec<Agent> {
     use serde_json::Value;
